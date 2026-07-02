@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SB Patil College of Pharmacy | HOD Academic Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.1/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="brand">
+        <div class="logo" aria-label="College logo">
+          <svg viewBox="0 0 120 120" role="img" aria-label="SB Patil College of Pharmacy logo">
+            <rect x="8" y="8" width="104" height="104" rx="16" fill="#0f4c81"></rect>
+            <path d="M34 34h52v18H34z" fill="#fff"></path>
+            <path d="M34 60h18v26H34z" fill="#f7b500"></path>
+            <path d="M52 60h34v26H52z" fill="#fff"></path>
+            <circle cx="90" cy="34" r="10" fill="#f7b500"></circle>
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">Academic Management System</p>
+          <h1>SB Patil College of Pharmacy, Indapur</h1>
+          <p class="subtitle">Head of Department operations for assignments, attendance, internal assessments, and monitoring.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="loginScreen" class="card login-card">
+        <div class="card-header">
+          <h2>HOD Secure Access</h2>
+          <p>Use your assigned portal credentials to manage academic activities.</p>
+        </div>
+        <form id="loginForm" class="stack">
+          <label>
+            HOD Username
+            <input id="hodUsername" type="text" placeholder="hod.pharmacy" required />
+          </label>
+          <label>
+            Password
+            <input id="hodPassword" type="password" placeholder="Enter password" required />
+          </label>
+          <button type="submit">Access Dashboard</button>
+        </form>
+      </section>
+
+      <section id="dashboard" class="hidden">
+        <div class="topbar card">
+          <div>
+            <p class="eyebrow">Active HOD Portal</p>
+            <h2 id="profileName">Dr. A. Sharma</h2>
+            <p id="profileRole">Head of Department, Pharmaceutics</p>
+          </div>
+          <button id="logoutBtn" class="secondary">Log Out</button>
+        </div>
+
+        <section class="overview-grid">
+          <article class="card stat-card">
+            <h3>Faculty Assigned</h3>
+            <p id="facultyCount" class="stat-number">0</p>
+          </article>
+          <article class="card stat-card">
+            <h3>Active Activities</h3>
+            <p id="activityCount" class="stat-number">0</p>
+          </article>
+          <article class="card stat-card">
+            <h3>Attendance Coverage</h3>
+            <p id="attendanceCoverage" class="stat-number">0%</p>
+          </article>
+          <article class="card stat-card">
+            <h3>Average Internal Score</h3>
+            <p id="averageMarks" class="stat-number">0%</p>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Profile</p>
+              <h3>HOD Profile</h3>
+            </div>
+            <button id="saveProfileBtn" class="secondary">Save Profile</button>
+          </div>
+          <form id="profileForm" class="grid-form">
+            <label>
+              Full Name
+              <input id="profileFullName" type="text" />
+            </label>
+            <label>
+              Department
+              <input id="profileDepartment" type="text" />
+            </label>
+            <label>
+              Contact Number
+              <input id="profileContact" type="text" />
+            </label>
+            <label>
+              Office Email
+              <input id="profileEmail" type="email" />
+            </label>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Assignments</p>
+              <h3>Faculty Allocation and Activity Progress</h3>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Faculty</th>
+                  <th>User ID</th>
+                  <th>Credential</th>
+                  <th>Assigned Activity</th>
+                  <th>Progress</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="facultyTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Attendance</p>
+              <h3>Student Theory, Practical, and Mentoring Records</h3>
+            </div>
+            <div class="actions-row">
+              <label class="small-label">
+                Class
+                <select id="classFilter">
+                  <option>Final Year B.Pharm</option>
+                  <option>Third Year B.Pharm</option>
+                </select>
+              </label>
+              <button id="markAllBtn" class="secondary">Mark All Present</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Roll No.</th>
+                  <th>Student</th>
+                  <th>Theory</th>
+                  <th>Practical</th>
+                  <th>Mentoring</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Assessment</p>
+              <h3>Internal Score Card Management</h3>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Roll No.</th>
+                  <th>Student</th>
+                  <th>Theory</th>
+                  <th>Practical</th>
+                  <th>Sessional</th>
+                </tr>
+              </thead>
+              <tbody id="marksTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Data Import</p>
+              <h3>Upload CSV or Excel Data</h3>
+            </div>
+          </div>
+          <div class="import-panel">
+            <input id="importFile" type="file" accept=".csv,.xlsx,.xls" />
+            <button id="exportBtn" class="secondary">Export Current Data</button>
+            <p class="hint">Upload student attendance and marks data in CSV or Excel format. Columns supported: rollNo, studentName, theoryAttendance, practicalAttendance, mentoringAttendance, theoryMarks, practicalMarks, sessionalMarks.</p>
+          </div>
+          <pre id="importOutput" class="preview-box">No data imported yet.</pre>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
